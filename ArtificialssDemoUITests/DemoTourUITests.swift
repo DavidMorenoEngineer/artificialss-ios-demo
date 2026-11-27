@@ -52,9 +52,9 @@ final class DemoTourUITests: XCTestCase {
         app.buttons["immersive.close"].tap(); pause(1.5)
 
         // Back to the list, open another product
-        app.navigationBars.buttons.element(boundBy: 0).tap(); pause(1.5)
+        goBack(); pause(1.5)
         element("product.papasar").tap(); pause(2.5)
-        app.navigationBars.buttons.element(boundBy: 0).tap(); pause(1.5)
+        goBack(); pause(1.5)
         mark("END")
     }
 
@@ -113,6 +113,12 @@ final class DemoTourUITests: XCTestCase {
         field.tap()
         field.typeText(text)
         pause(0.6)
+    }
+
+    /// Taps the navigation bar's back button once it exists; slow CI simulators can still be pushing the page.
+    private func goBack() {
+        let back = app.navigationBars.buttons["BackButton"].firstMatch
+        if back.waitForExistence(timeout: 15) { back.tap() } else { app.navigationBars.buttons.element(boundBy: 0).tap() }
     }
 
     private func element(_ id: String) -> XCUIElement {
