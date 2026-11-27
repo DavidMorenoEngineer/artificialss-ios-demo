@@ -12,9 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - run: brew install xcodegen
       - run: xcodegen generate
+      # Unit tests (reducers via TestStore) plus a full build of the app and UI-test bundle.
+      # The DemoTour UI tests are the scripted walkthroughs used to record the demo videos
+      # (tool/record_demo.sh); they depend on simulator timing, so they run locally, not here.
       - name: Build and test (iPhone simulator)
         run: |
           xcodebuild test \
+            -skip-testing:ArtificialssDemoUITests \
             -project ArtificialssDemo.xcodeproj \
             -scheme ArtificialssDemo \
             -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
